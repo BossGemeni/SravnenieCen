@@ -1,0 +1,18 @@
+{
+  "name": "Сравнение цен",
+  "short_name": "Сравнение цен",
+  "description": "Голосовой поиск самых низких цен на маркетплейсах, сравнение выгоды и умный калькулятор",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
