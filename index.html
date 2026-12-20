@@ -2,101 +2,123 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f19">
-<title>Сравнение цен</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e0d11">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
+<title>Сравнение цен</title>
 <style>
-:root{--bg-primary:#0b0f19;--bg-secondary:#131a2a;--glass-bg:rgba(255,255,255,0.08);--glass-bg-strong:rgba(24,32,50,0.72);--glass-border:rgba(255,255,255,0.18);--glass-highlight:rgba(255,255,255,0.28);--text-main:#f8fafc;--text-muted:rgba(248,250,252,0.62);--accent:#3b82f6;--accent-soft:rgba(59,130,246,0.22);--orb-1:rgba(59,130,246,0.42);--orb-2:rgba(99,102,241,0.34);--success:#10b981;--danger:#ef4444;--spring:cubic-bezier(0.22,1,0.36,1)}
-body.light-theme{--bg-primary:#eef2f9;--bg-secondary:#e2e8f4;--glass-bg:rgba(255,255,255,0.68);--glass-bg-strong:rgba(255,255,255,0.85);--glass-border:rgba(255,255,255,0.85);--glass-highlight:rgba(255,255,255,0.95);--text-main:#0f172a;--text-muted:rgba(15,23,42,0.58)}
-body[data-tab="calc"]{--accent:#10b981;--accent-soft:rgba(16,185,129,0.22);--orb-1:rgba(16,185,129,0.38);--orb-2:rgba(20,184,166,0.30)}
-body[data-tab="fridge"]{--accent:#8b5cf6;--accent-soft:rgba(139,92,246,0.22);--orb-1:rgba(139,92,246,0.40);--orb-2:rgba(56,189,248,0.30)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
-body{margin:0;padding:0;background:var(--bg-primary);color:var(--text-main);min-height:100vh;overflow-x:hidden;transition:background .5s var(--spring),color .3s ease;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(75px);will-change:transform,background;transform:translate3d(0,0,0);transition:background .8s var(--spring);animation:orbFloat 14s ease-in-out infinite alternate}
-.orb-1{width:320px;height:320px;top:-60px;left:-50px;background:var(--orb-1)}
-.orb-2{width:300px;height:300px;bottom:80px;right:-60px;background:var(--orb-2);animation-delay:-7s}
-@keyframes orbFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(24px,-18px,0) scale(1.08)}}
-.glass-card{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--glass-border);border-top:1px solid var(--glass-highlight);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,0.14);transition:transform .25s var(--spring),background .3s ease;animation:cardIn .5s var(--spring) both}
-.glass-card:nth-child(1){animation-delay:.02s}.glass-card:nth-child(2){animation-delay:.08s}.glass-card:nth-child(3){animation-delay:.14s}.glass-card:nth-child(4){animation-delay:.2s}
-@keyframes cardIn{0%{opacity:0;transform:translate3d(0,22px,0) scale(.96)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.spring-btn{transition:transform .22s var(--spring),background .2s ease,opacity .2s ease;cursor:pointer;user-select:none;will-change:transform}
-.spring-btn:active{transform:scale(.95)}
-header{position:sticky;top:0;z-index:40;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,15,25,.45);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--glass-border)}
-body.light-theme header{background:rgba(238,242,249,.65)}
-.app-title{font-size:20px;font-weight:700;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+:root{
+  --bg:#0e0d11;
+  --surface:#18161d;
+  --surface-container:#28242d;
+  --surface-high:#1d1b20;
+  --outline:#938f99;
+  --outline-soft:rgba(147,143,153,.28);
+  --text:#f4eff4;
+  --muted:#cbc4d0;
+  --primary:#d8c2f5;
+  --on-primary:#2b1b3d;
+  --primary-container:#433258;
+  --success:#9be7b5;
+  --danger:#ffb4ab;
+  --spring:cubic-bezier(.22,1,.36,1);
+}
+body.light-theme{
+  --bg:#f8f5fc;
+  --surface:#ffffff;
+  --surface-container:#efe9f7;
+  --surface-high:#f4effa;
+  --outline:#79747e;
+  --outline-soft:rgba(121,116,126,.28);
+  --text:#1d1b20;
+  --muted:#49454f;
+  --primary:#6750a4;
+  --on-primary:#ffffff;
+  --primary-container:#eaddff;
+  --success:#1b6e3a;
+  --danger:#b3261e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(98px + env(safe-area-inset-bottom));transition:background .25s var(--spring),color .25s var(--spring)}
+header{position:sticky;top:0;z-index:40;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px)}
+.app-title{font-size:20px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
 .header-actions{display:flex;gap:8px}
-.icon-btn{width:38px;height:38px;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--text-main);font-size:16px;display:flex;align-items:center;justify-content:center}
-main{padding:16px;max-width:540px;margin:0 auto}
+.icon-btn{width:40px;height:40px;border-radius:9999px;border:1px solid var(--outline-soft);background:var(--surface-container);color:var(--text);font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.spring-btn{transition:transform .2s var(--spring),background .2s ease,opacity .2s ease;cursor:pointer;user-select:none}
+.spring-btn:active{transform:scale(.95)}
+main{padding:8px 16px;max-width:540px;margin:0 auto}
 .tab-view{display:none}
-.tab-view.active{display:block;animation:iosPageIn .48s var(--spring) both}
-@keyframes iosPageIn{0%{opacity:0;transform:translate3d(0,18px,0) scale(.97)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-h2{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-.2px}
-.subtitle{margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.4}
-.input-group{display:flex;gap:8px;margin-bottom:12px}
-input,select{width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--glass-border);background:rgba(0,0,0,.18);color:var(--text-main);font-size:15px;outline:none;transition:border-color .25s ease,background .25s ease}
-body.light-theme input,body.light-theme select{background:rgba(255,255,255,.75)}
-input:focus,select:focus{border-color:var(--accent)}
-.btn-primary{width:100%;padding:14px 18px;border-radius:16px;border:none;background:var(--accent);color:#fff;font-size:15px;font-weight:600;box-shadow:0 8px 20px var(--accent-soft)}
-.btn-secondary{padding:12px 14px;border-radius:16px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--text-main);font-size:14px;font-weight:600}
-.stores-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;width:100%}
-.store-link{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border-radius:16px;text-decoration:none;color:var(--text-main);background:var(--glass-bg);border:1px solid var(--glass-border);font-size:14px;font-weight:600;min-width:0;overflow:hidden;cursor:pointer;text-align:left}
-.store-link span.name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.store-link span.arrow{flex-shrink:0;font-size:15px;opacity:.75}
+.tab-view.active{display:block;animation:pageIn .3s var(--spring)}
+@keyframes pageIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.card{background:var(--surface-container);border:1px solid var(--outline-soft);border-radius:26px;padding:18px;margin-bottom:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-head h2{margin:0}
+h2{margin:0 0 12px;font-size:17px;font-weight:700;letter-spacing:-.2px}
+.input-group{display:flex;gap:8px;margin-bottom:10px}
+.basket-inputs{display:grid;grid-template-columns:1fr 98px 48px;gap:8px;margin-bottom:10px}
+input,select{width:100%;min-width:0;padding:13px 14px;border-radius:18px;border:1px solid var(--outline);background:var(--surface-high);color:var(--text);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 28%,transparent)}
+.btn-primary{width:100%;padding:14px 18px;border-radius:9999px;border:none;background:var(--primary);color:var(--on-primary);font-size:15px;font-weight:700}
+.cookie-btn{width:48px;height:48px;flex-shrink:0;border:none;background:var(--primary);color:var(--on-primary);font-size:19px;font-weight:700;border-radius:18px;clip-path:polygon(50% 0%,68% 9%,88% 8%,92% 28%,100% 50%,92% 72%,88% 92%,68% 91%,50% 100%,32% 91%,12% 92%,8% 72%,0% 50%,8% 28%,12% 8%,32% 9%);display:flex;align-items:center;justify-content:center}
+.mini-btn{border:1px solid var(--outline-soft);border-radius:9999px;padding:7px 12px;font-size:12px;font-weight:700;background:var(--primary-container);color:var(--text);flex-shrink:0}
+.del-btn{border:none;border-radius:9999px;width:30px;height:30px;background:rgba(255,180,171,.16);color:var(--danger);font-weight:700;flex-shrink:0}
+.stores-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.store-link{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 14px;border-radius:20px;border:1px solid var(--outline-soft);background:var(--surface-high);color:var(--text);font-size:14px;font-weight:600;text-align:left}
+.store-link span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .store-link.full-width{grid-column:1/-1}
-.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:15px;background:rgba(0,0,0,.14);border:1px solid var(--glass-border);margin-bottom:8px;animation:iosPageIn .32s var(--spring) both}
-body.light-theme .list-item{background:rgba(255,255,255,.6)}
-.list-item.done span.item-text{text-decoration:line-through;opacity:.5}
-.mini-btn{border:none;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
-.del-btn{border:none;border-radius:10px;width:28px;height:28px;background:rgba(239,68,68,.18);color:#f87171;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.seg-control{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);margin-bottom:14px}
-body.light-theme .seg-control{background:rgba(15,23,42,.08)}
-.seg-btn{border:none;background:transparent;color:var(--text-muted);padding:9px 4px;border-radius:12px;font-size:12px;font-weight:600}
-.seg-btn.active{background:var(--glass-bg-strong);color:var(--text-main);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border-radius:20px;background:var(--surface-high);border:1px solid var(--outline-soft);margin-bottom:8px}
+.list-item.done .item-text{text-decoration:line-through;opacity:.5}
+.item-meta{font-size:12px;color:var(--primary);margin-top:3px;font-weight:600}
+.empty-note{font-size:13px;color:var(--muted)}
+.seg-control{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:9999px;background:var(--surface-high);border:1px solid var(--outline-soft);margin-bottom:14px}
+.seg-control.two{grid-template-columns:repeat(2,1fr);margin-top:12px;margin-bottom:10px}
+.seg-btn{border:none;background:transparent;color:var(--muted);padding:9px 4px;border-radius:9999px;font-size:12px;font-weight:700}
+.seg-btn.active{background:var(--primary);color:var(--on-primary)}
 .calc-pane{display:none}
-.calc-pane.active{display:block;animation:iosPageIn .32s var(--spring) both}
-.result-box{margin-top:12px;padding:14px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent);font-size:14px;line-height:1.5;animation:iosPageIn .3s var(--spring) both}
+.calc-pane.active{display:block}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.result-box{margin-top:12px;padding:14px;border-radius:20px;background:var(--surface-high);border:1px solid var(--primary);font-size:14px;line-height:1.45}
+.summary-box{margin-top:8px;padding:12px 14px;border-radius:20px;background:var(--surface-high);border:1px solid var(--outline-soft);font-size:13px;line-height:1.45}
+.summary-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--outline-soft)}
+.summary-row:last-child{border-bottom:none}
 .savings-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.savings-amount{font-size:32px;font-weight:800;letter-spacing:-.8px;margin:4px 0 10px}
-.progress-track{width:100%;height:10px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden;margin:8px 0 6px}
-.progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#10b981,#8b5cf6);transition:width .6s var(--spring);will-change:width}
-.tab-bar{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translate3d(-50%,0,0);width:calc(100% - 32px);max-width:440px;height:64px;padding:6px;border-radius:26px;background:var(--glass-bg-strong);backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px) saturate(200%);border:1px solid var(--glass-border);border-top:1px solid var(--glass-highlight);box-shadow:0 16px 40px rgba(0,0,0,.28);display:grid;grid-template-columns:repeat(3,1fr);z-index:50;will-change:transform}
-.tab-pill{position:absolute;top:6px;left:6px;width:calc((100% - 12px)/3);height:50px;border-radius:20px;background:var(--accent-soft);border:1px solid var(--glass-highlight);transition:transform .48s var(--spring),background .4s ease;pointer-events:none;will-change:transform;transform:translate3d(0,0,0)}
-.tab-btn{position:relative;z-index:2;border:none;background:transparent;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;transition:color .3s ease,transform .2s var(--spring)}
-.tab-btn.active{color:var(--text-main)}
-.tab-btn span.ico{font-size:18px}
-.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,8,15,.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:16px;animation:fadeIn .25s ease}
+.savings-amount{font-size:32px;font-weight:800;margin:6px 0 10px}
+.progress-track{width:100%;height:12px;border-radius:9999px;background:var(--surface-high);overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;width:0%;border-radius:9999px;background:var(--primary);transition:width .4s var(--spring)}
+.lab-bar{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translate3d(-50%,0,0);width:calc(100% - 28px);max-width:440px;padding:6px;border-radius:9999px;background:var(--surface-container);border:1px solid var(--outline-soft);display:grid;grid-template-columns:repeat(3,1fr);z-index:50}
+.tab-pill{position:absolute;top:6px;left:6px;width:calc((100% - 12px)/3);height:52px;border-radius:9999px;background:var(--primary);transition:transform .35s var(--spring);pointer-events:none}
+.tab-btn{position:relative;z-index:2;height:52px;border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700}
+.tab-btn.active{color:var(--on-primary)}
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(14,13,17,.74);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-overlay.open{display:flex}
-.modal-card{width:100%;max-width:440px;max-height:85vh;overflow-y:auto;background:var(--glass-bg-strong);backdrop-filter:blur(30px) saturate(200%);border:1px solid var(--glass-border);border-radius:28px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:iosPageIn .38s var(--spring) both}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#lockScreen{position:fixed;inset:0;z-index:999;background:rgba(9,13,22,.92);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#fff;transition:transform .55s var(--spring),opacity .45s ease;will-change:transform,opacity}
+.modal-card{width:100%;max-width:440px;max-height:85vh;overflow-y:auto;background:var(--surface-container);border:1px solid var(--outline-soft);border-radius:28px;padding:20px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.modal-head h2{margin:0}
+details.help-item{background:var(--surface-high);border:1px solid var(--outline-soft);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+details.help-item summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+details.help-item p{margin:8px 0 0;font-size:13px;line-height:1.48;color:var(--muted)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;font-size:14px}
+.switch-row input{width:22px;height:22px;accent-color:var(--primary)}
+#lockScreen{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 #lockScreen.visible{display:flex}
-#lockScreen.unlocking{transform:translate3d(0,-100%,0) scale(1.04);opacity:0}
-.lock-icon-wrap{width:64px;height:64px;border-radius:22px;background:rgba(59,130,246,.18);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:14px;animation:breathe 2.8s infinite ease-in-out;transition:transform .35s var(--spring),background .3s ease;will-change:transform}
-.lock-icon-wrap.unlocked{background:rgba(16,185,129,.3);transform:scale(1.15)}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.pin-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:280px;min-height:24px;margin:14px 0 22px}
-.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:transparent;transition:all .2s var(--spring)}
-.pin-dot.filled{background:#fff;border-color:#fff;transform:scale(1.15)}
-.pin-dot.success{background:#10b981;border-color:#10b981}
-.pin-dot.error{background:#ef4444;border-color:#ef4444}
+.lock-icon-wrap{width:68px;height:68px;border-radius:24px;background:var(--surface-container);border:1px solid var(--outline-soft);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:14px}
+.pin-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:24px;margin:14px 0 22px}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--outline)}
+.pin-dot.filled{background:var(--primary);border-color:var(--primary)}
+.pin-dot.error{background:var(--danger);border-color:var(--danger)}
+.pin-dot.success{background:var(--success);border-color:var(--success)}
 .shake{animation:iosShake .42s cubic-bezier(.36,.07,.19,.97) both}
-@keyframes iosShake{10%,90%{transform:translate3d(-4px,0,0)}20%,80%{transform:translate3d(7px,0,0)}30%,50%,70%{transform:translate3d(-9px,0,0)}40%,60%{transform:translate3d(9px,0,0)}}
+@keyframes iosShake{10%,90%{transform:translate3d(-4px,0,0)}20%,80%{transform:translate3d(7px,0,0)}30%,50%,70%{transform:translate3d(-7px,0,0)}40%,60%{transform:translate3d(7px,0,0)}}
 .numpad{display:grid;grid-template-columns:repeat(3,74px);gap:14px}
-.num-key{width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:26px;font-weight:500;display:flex;align-items:center;justify-content:center}
-.num-key:active{background:rgba(255,255,255,.28);transform:scale(.92)}
+.num-key{width:74px;height:74px;border-radius:9999px;border:1px solid var(--outline-soft);background:var(--surface-container);color:var(--text);font-size:26px;font-weight:600;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
-<body data-tab="search">
-<div class="ambient-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
-
+<body>
 <div id="lockScreen">
   <div class="lock-icon-wrap" id="lockIcon">🔒</div>
-  <div style="font-size:19px;font-weight:700;" id="lockTitle">Введите пароль</div>
-  <div style="font-size:13px;color:rgba(255,255,255,.6);margin-top:4px;" id="lockSub"></div>
+  <div style="font-size:19px;font-weight:700">Введите пароль</div>
+  <div style="font-size:13px;color:var(--muted);margin-top:4px" id="lockSub"></div>
   <div class="pin-dots" id="pinDotsContainer"></div>
   <div class="numpad">
     <button class="num-key spring-btn" onclick="pressDigit('1')">1</button>
@@ -108,47 +130,56 @@ body.light-theme .seg-control{background:rgba(15,23,42,.08)}
     <button class="num-key spring-btn" onclick="pressDigit('7')">7</button>
     <button class="num-key spring-btn" onclick="pressDigit('8')">8</button>
     <button class="num-key spring-btn" onclick="pressDigit('9')">9</button>
-    <button class="num-key spring-btn" style="font-size:22px;" onclick="triggerBiometrics()" title="Отпечаток / Лицо">👆</button>
+    <button class="num-key spring-btn" onclick="triggerBiometrics()">👆</button>
     <button class="num-key spring-btn" onclick="pressDigit('0')">0</button>
-    <button class="num-key spring-btn" style="font-size:20px;" onclick="backspaceDigit()">⌫</button>
+    <button class="num-key spring-btn" onclick="backspaceDigit()">⌫</button>
   </div>
 </div>
 
 <header>
-  <div class="app-title">🏷️ Сравнение цен</div>
+  <div class="app-title">🏷 Сравнение цен</div>
   <div class="header-actions">
-    <button class="icon-btn spring-btn" onclick="openSecurityModal()" title="Защита и пароль">🔒</button>
-    <button class="icon-btn spring-btn" onclick="toggleTheme()" id="themeBtn" title="Сменить тему">☀️</button>
-    <button class="icon-btn spring-btn" onclick="openHelpModal()" title="Справка">❓</button>
+    <button class="icon-btn spring-btn" onclick="openSecurityModal()" title="Защита и сервер">🔒</button>
+    <button class="icon-btn spring-btn" id="themeBtn" onclick="toggleTheme()" title="Тема">☀️</button>
+    <button class="icon-btn spring-btn" onclick="openHelpModal()" title="Подробная справка">?</button>
   </div>
 </header>
 
 <main>
   <section id="tab-search" class="tab-view active">
-    <div class="glass-card">
+    <div class="card">
       <h2>Быстрый поиск по 7 площадкам</h2>
-      <p class="subtitle">Введите товар или надиктуйте голосом — откроем поиск сразу с сортировкой «Сначала дешёвые».</p>
       <div class="input-group">
-        <input type="text" id="searchInput" placeholder="Например: наушники JBL или кофе 500г" onkeydown="if(event.key==='Enter') runMultiSearch()">
-        <button class="btn-secondary spring-btn" onclick="startVoiceSearch()" id="voiceBtn" title="Голосовой ввод">🎤</button>
+        <input id="searchInput" type="text" placeholder="Например: сыр Российский 200 г" onkeydown="if(event.key==='Enter')runMultiSearch()">
+        <button class="cookie-btn spring-btn" id="voiceBtn" onclick="startVoiceSearch()" title="Голосовой ввод">🎤</button>
       </div>
       <button class="btn-primary spring-btn" onclick="runMultiSearch()">Найти самую низкую цену</button>
-      <div id="storesOutput" class="stores-grid" style="display:none;"></div>
+      <div class="stores-grid" id="storesOutput" style="display:none"></div>
     </div>
 
-    <div class="glass-card">
-      <h2>🛒 Корзина планируемых покупок</h2>
-      <p class="subtitle">Запишите товары заранее, чтобы по очереди найти каждый на всех маркетплейсах и вычеркнуть купленное.</p>
-      <div class="input-group">
-        <input type="text" id="basketInput" placeholder="Добавить товар в корзину..." onkeydown="if(event.key==='Enter') addBasketItem()">
-        <button class="btn-secondary spring-btn" onclick="addBasketItem()">➕</button>
+    <div class="card">
+      <div class="card-head">
+        <h2>🛒 Корзина покупок</h2>
+        <button class="mini-btn spring-btn" onclick="refreshAllBasketPrices()">Обновить цены</button>
+      </div>
+      <div class="basket-inputs">
+        <input id="basketInput" type="text" placeholder="Товар (молоко 900 г)" onkeydown="if(event.key==='Enter')addBasketItem()">
+        <input id="basketWeight" type="text" placeholder="Вес/объём" onkeydown="if(event.key==='Enter')addBasketItem()">
+        <button class="cookie-btn spring-btn" onclick="addBasketItem()" title="Добавить товар">+</button>
       </div>
       <div id="basketList"></div>
+      <div id="basketModeWrap" style="display:none">
+        <div class="seg-control two">
+          <button class="seg-btn spring-btn" id="modeSingleBtn" onclick="setBasketMode('single')">В одном магазине</button>
+          <button class="seg-btn spring-btn" id="modeSplitBtn" onclick="setBasketMode('split')">По разным магазинам</button>
+        </div>
+        <div class="summary-box" id="basketSummary"></div>
+      </div>
     </div>
 
-    <div class="glass-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;">🕒 История поисков</h2>
+    <div class="card">
+      <div class="card-head">
+        <h2>🕒 История поисков</h2>
         <button class="mini-btn spring-btn" onclick="clearSearchHistory()">Очистить всё</button>
       </div>
       <div id="historyList"></div>
@@ -156,148 +187,180 @@ body.light-theme .seg-control{background:rgba(15,23,42,.08)}
   </section>
 
   <section id="tab-calc" class="tab-view">
-    <div class="glass-card">
+    <div class="card">
       <h2>Умный калькулятор выгоды</h2>
-      <p class="subtitle">4 инструмента против маркетинговых уловок магазинов.</p>
       <div class="seg-control">
-        <button class="seg-btn active" onclick="switchCalcMode('unit', this)">⚖️ За 1 кг/л</button>
-        <button class="seg-btn" onclick="switchCalcMode('promo', this)">🏷️ Акции</button>
-        <button class="seg-btn" onclick="switchCalcMode('hours', this)">⏳ В часах</button>
-        <button class="seg-btn" onclick="switchCalcMode('subs', this)">🔄 Подписки</button>
+        <button class="seg-btn spring-btn active" onclick="switchCalcMode('unit',this)">1 кг/л</button>
+        <button class="seg-btn spring-btn" onclick="switchCalcMode('promo',this)">Акции</button>
+        <button class="seg-btn spring-btn" onclick="switchCalcMode('hours',this)">В часах</button>
+        <button class="seg-btn spring-btn" onclick="switchCalcMode('subs',this)">Подписки</button>
       </div>
+
       <div id="calc-unit" class="calc-pane active">
-        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Упаковка 1</div>
         <div class="row-2">
-          <input type="number" id="uPrice1" placeholder="Цена (₽)" oninput="calcUnit()">
-          <input type="number" id="uWeight1" placeholder="Вес/мл/шт (напр. 850)" oninput="calcUnit()">
+          <input id="uPrice1" type="number" inputmode="decimal" placeholder="Цена 1 (₽)" oninput="calcUnit()">
+          <input id="uWeight1" type="number" inputmode="decimal" placeholder="Вес/мл 1" oninput="calcUnit()">
         </div>
-        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Упаковка 2</div>
         <div class="row-2">
-          <input type="number" id="uPrice2" placeholder="Цена (₽)" oninput="calcUnit()">
-          <input type="number" id="uWeight2" placeholder="Вес/мл/шт (напр. 930)" oninput="calcUnit()">
+          <input id="uPrice2" type="number" inputmode="decimal" placeholder="Цена 2 (₽)" oninput="calcUnit()">
+          <input id="uWeight2" type="number" inputmode="decimal" placeholder="Вес/мл 2" oninput="calcUnit()">
         </div>
-        <div id="unitResult" class="result-box" style="display:none;"></div>
+        <div class="result-box" id="unitResult" style="display:none"></div>
       </div>
+
       <div id="calc-promo" class="calc-pane">
         <div class="row-2">
-          <input type="number" id="pPrice" placeholder="Цена 1 шт (₽)" oninput="calcPromo()">
+          <input id="pPrice" type="number" inputmode="decimal" placeholder="Цена 1 шт (₽)" oninput="calcPromo()">
           <select id="pType" onchange="calcPromo()">
-            <option value="2plus1">Акция «2 + 1» (3 по цене 2)</option>
-            <option value="1plus1">Акция «1 + 1» (2 по цене 1)</option>
-            <option value="second50">Второй товар за 50%</option>
-            <option value="3plus1">Акция «3 + 1» (4 по цене 3)</option>
+            <option value="2plus1">2 + 1 (3 по цене 2)</option>
+            <option value="1plus1">1 + 1 (2 по цене 1)</option>
+            <option value="second50">Второй за 50%</option>
+            <option value="3plus1">3 + 1 (4 по цене 3)</option>
           </select>
         </div>
-        <div id="promoResult" class="result-box" style="display:none;"></div>
+        <div class="result-box" id="promoResult" style="display:none"></div>
       </div>
+
       <div id="calc-hours" class="calc-pane">
         <div class="row-2">
-          <input type="number" id="hSalary" placeholder="Доход в месяц (₽)" oninput="calcHours()">
-          <input type="number" id="hItemPrice" placeholder="Цена покупки (₽)" oninput="calcHours()">
+          <input id="hSalary" type="number" inputmode="decimal" placeholder="Доход в мес (₽)" oninput="calcHours()">
+          <input id="hItemPrice" type="number" inputmode="decimal" placeholder="Цена вещи (₽)" oninput="calcHours()">
         </div>
-        <div id="hoursResult" class="result-box" style="display:none;"></div>
+        <div class="result-box" id="hoursResult" style="display:none"></div>
       </div>
+
       <div id="calc-subs" class="calc-pane">
         <div class="row-2">
-          <input type="number" id="sAmount" placeholder="Сумма траты (₽)" oninput="calcSubs()">
+          <input id="sAmount" type="number" inputmode="decimal" placeholder="Сумма (₽)" oninput="calcSubs()">
           <select id="sPeriod" onchange="calcSubs()">
-            <option value="day">Каждый день (кофе/снеки)</option>
+            <option value="day">Каждый день</option>
             <option value="week">Каждую неделю</option>
-            <option value="month" selected>Каждый месяц (подписка)</option>
+            <option value="month" selected>Каждый месяц</option>
           </select>
         </div>
-        <div id="subsResult" class="result-box" style="display:none;"></div>
+        <div class="result-box" id="subsResult" style="display:none"></div>
       </div>
     </div>
   </section>
 
   <section id="tab-fridge" class="tab-view">
-    <div class="glass-card">
+    <div class="card">
       <div class="savings-header">
-        <span style="font-size:13px;color:var(--text-muted);font-weight:600;">Ваша общая выгода</span>
-        <button class="mini-btn spring-btn" onclick="resetAllSavings()" style="background:rgba(239,68,68,.18);color:#f87171;">Сбросить</button>
+        <h2 style="margin:0">Общая выгода</h2>
+        <button class="mini-btn spring-btn" onclick="resetAllSavings()">Сбросить</button>
       </div>
       <div class="savings-amount" id="totalSavingsDisplay">0 ₽</div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)">
         <span id="goalLabel">Цель-копилка: не задана</span>
         <span id="goalPercent">0%</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="goalBar"></div></div>
-      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-        <button class="mini-btn spring-btn" onclick="setSavingsGoal()">🎯 Задать цель</button>
-      </div>
+      <button class="btn-primary spring-btn" style="margin-top:8px" onclick="setSavingsGoal()">🎯 Задать цель</button>
     </div>
 
-    <div class="glass-card">
-      <h2>❄️ Холодильник покупок (24 часа)</h2>
-      <p class="subtitle">Захотелось купить вещь на эмоциях? Отложите её на сутки — если передумаете, сумма пойдёт в вашу общую выгоду.</p>
+    <div class="card">
+      <h2>❄ Холодильник (24 часа)</h2>
       <div class="row-2">
-        <input type="text" id="fridgeName" placeholder="Что хочется купить?">
-        <input type="number" id="fridgePrice" placeholder="Цена (₽)">
+        <input id="fridgeName" type="text" placeholder="Что хочется купить">
+        <input id="fridgePrice" type="number" inputmode="decimal" placeholder="Цена (₽)">
       </div>
       <button class="btn-primary spring-btn" onclick="addFridgeItem()">Заморозить на 24 часа</button>
-      <div id="fridgeList" style="margin-top:12px;"></div>
+      <div id="fridgeList" style="margin-top:12px"></div>
     </div>
 
-    <div class="glass-card">
-      <h2>📜 Журнал сэкономленных средств</h2>
-      <p class="subtitle">Нажмите ✕ напротив любой записи, если добавили её случайно.</p>
+    <div class="card">
+      <h2>📜 Журнал экономии</h2>
       <div id="savingsLogList"></div>
     </div>
   </section>
 </main>
 
-<nav class="tab-bar">
+<nav class="lab-bar">
   <div class="tab-pill" id="tabPill"></div>
-    <button class="tab-btn active" onclick="switchTab('search', 0, this)"><span class="ico">🔍</span><span>Поиск цен</span></button>
-  <button class="tab-btn" onclick="switchTab('calc', 1, this)"><span class="ico">🧮</span><span>Калькулятор</span></button>
-  <button class="tab-btn" onclick="switchTab('fridge', 2, this)"><span class="ico">❄️</span><span>Холодильник</span></button>
+  <button class="tab-btn active" onclick="switchTab('search',0,this)"><span>🔍</span><span>Поиск цен</span></button>
+  <button class="tab-btn" onclick="switchTab('calc',1,this)"><span>🧮</span><span>Калькулятор</span></button>
+  <button class="tab-btn" onclick="switchTab('fridge',2,this)"><span>❄</span><span>Холодильник</span></button>
 </nav>
 
-<div class="modal-overlay" id="helpModal" onclick="if(event.target===this) closeModal('helpModal')">
+<div class="modal-overlay" id="helpModal" onclick="if(event.target===this)closeModal('helpModal')">
   <div class="modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="margin:0;">❓ Справка по приложению</h2>
-      <button class="icon-btn spring-btn" onclick="closeModal('helpModal')">✕</button>
+    <div class="modal-head">
+      <h2>❓ Подробная справка</h2>
+      <button class="del-btn spring-btn" onclick="closeModal('helpModal')">✕</button>
     </div>
-    <p class="subtitle"><b>1. Поиск по 7 маркетплейсам:</b> введите название товара или нажмите 🎤 для голосового ввода. Приложение откроет карточки Wildberries, Ozon, Яндекс Маркета, Мегамаркета, AliExpress, Авито и Купера уже с сортировкой «Сначала дешёвые».</p>
-    <p class="subtitle"><b>2. 🛒 Корзина планируемых покупок:</b> это ваш личный чек-лист перед заказом или походом в магазин. Запишите туда несколько нужных вещей (например: чехол, кабель, наушники) — напротив каждой есть кнопка «Найти» для мгновенной проверки цен на всех 7 площадках и галочка, чтобы вычеркнуть купленное.</p>
-    <p class="subtitle"><b>3. 🧮 Умный калькулятор (4 в 1):</b> сравнивает цену за ровный 1 кг/1 л, считает реальную скидку в акциях «2+1», переводит цену покупки в часы вашей работы и показывает стоимость подписок за 1–3 года.</p>
-    <p class="subtitle" style="margin-bottom:0;"><b>4. ❄️ Холодильник и цель-копилка:</b> откладывает импульсивные покупки на 24 часа и копит сэкономленные деньги на вашу цель.</p>
+    <details class="help-item" open>
+      <summary>1. Быстрый поиск по 7 площадкам и голос</summary>
+      <p>Введите название товара с фасовкой (например, «сыр Российский 200 г» или «молоко 900 г») либо нажмите кнопку микрофона для голосового ввода на русском языке. Приложение откроет карточки Wildberries, Ozon, Яндекс Маркета, Мегамаркета, AliExpress, Авито и Купера сразу с сортировкой от самой низкой цены.</p>
+    </details>
+    <details class="help-item">
+      <summary>2. Корзина покупок, граммовка и автоподбор цен</summary>
+      <p>Добавляйте товары по кнопке «+» одной строкой или заполните соседнее поле веса/объёма — дубликаты граммовки не создаются. При добавлении уходит запрос на ваш FastAPI-сервер, а найденные цены кэшируются локально для работы без интернета у полки магазина.</p>
+    </details>
+    <details class="help-item">
+      <summary>3. Режимы «В одном магазине» и «По разным магазинам»</summary>
+      <p>Переключатель под списком сравнивает весь некупленный список двумя способами: «В одном магазине» считает сумму корзины целиком по каждой площадке и помечает неполное наличие (например, 2/3 товаров), а «По разным магазинам» выбирает минимальную цену для каждой позиции и показывает максимальную выгоду в рублях.</p>
+    </details>
+    <details class="help-item">
+      <summary>4. Умный калькулятор (4 режима)</summary>
+      <p>Режим «1 кг/л» пересчитывает две разные упаковки к единой мере и позволяет записать экономию в журнал. «Акции» показывает реальную цену штуки и процент скидки для «2+1», «1+1», «второй за 50%» и «3+1». «В часах» переводит цену покупки в часы и рабочие дни (при 168 ч/мес), а «Подписки» считает расход за 1 и 3 года.</p>
+    </details>
+    <details class="help-item">
+      <summary>5. Холодильник, цель-копилка и журнал экономии</summary>
+      <p>Откладывайте спонтанную покупку на 24 часа: если передумали покупать, нажмите «Передумал», и сумма прибавится к общей выгоде и прогрессу цели-копилки. Любую ошибочную запись в журнале можно удалить кнопкой «✕».</p>
+    </details>
+    <details class="help-item">
+      <summary>6. Пароль, биометрия и адрес сервера</summary>
+      <p>В окне замка задаётся цифровой пароль любой длины — приложение проверяет его автоматически после последней цифры и поддерживает вход по отпечатку пальца или Face Unlock (WebAuthn). Там же можно указать адрес вашего FastAPI-сервера на Render.</p>
+    </details>
   </div>
 </div>
 
-<div class="modal-overlay" id="securityModal" onclick="if(event.target===this) closeModal('securityModal')">
+<div class="modal-overlay" id="securityModal" onclick="if(event.target===this)closeModal('securityModal')">
   <div class="modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="margin:0;">🔒 Защита и вход</h2>
-      <button class="icon-btn spring-btn" onclick="closeModal('securityModal')">✕</button>
+    <div class="modal-head">
+      <h2>🔒 Защита и сервер</h2>
+      <button class="del-btn spring-btn" onclick="closeModal('securityModal')">✕</button>
     </div>
-    <p class="subtitle">Задайте цифровой пароль <b>любой длины</b> (от 1 цифры и больше). При входе приложение запомнит длину пароля, ограничит лишний ввод и откроется сразу после последней цифры.</p>
-    <input type="password" inputmode="numeric" pattern="[0-9]*" id="newPinInput" placeholder="Введите новый цифровой пароль">
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button class="btn-primary spring-btn" onclick="saveCustomPin()">Сохранить пароль</button>
-      <button class="btn-secondary spring-btn" onclick="removeCustomPin()" style="color:#f87171;">Отключить</button>
+    <input id="newPinInput" type="password" inputmode="numeric" placeholder="Новый цифровой пароль (от 1 цифры)" style="margin-bottom:10px">
+    <div class="row-2">
+      <button class="btn-primary spring-btn" onclick="saveCustomPin()">Сохранить</button>
+      <button class="mini-btn spring-btn" style="font-size:14px" onclick="removeCustomPin()">Отключить</button>
     </div>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--glass-border);">
-      <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;">
-        <input type="checkbox" id="bioToggle" style="width:18px;height:18px;" onchange="toggleBioSetting()">
-        <span>Разрешить вход по отпечатку / Face Unlock</span>
-      </label>
-    </div>
+    <label class="switch-row">
+      <span>Вход по отпечатку / Face Unlock</span>
+      <input id="bioToggle" type="checkbox" onchange="toggleBioSetting()">
+    </label>
+    <input id="apiBaseInput" type="url" placeholder="URL FastAPI-сервера (Render)" style="margin:6px 0 10px">
+    <button class="btn-primary spring-btn" onclick="saveApiBase()">Сохранить адрес сервера</button>
   </div>
 </div>
 
 <script>
-let state=JSON.parse(localStorage.getItem('sravnenie_state_v3'))||{theme:'dark',history:[],basket:[],fridge:[],savingsLog:[],goal:{name:'',amount:0},pin:'',bio:false};
+const DEFAULT_API='https://sravneniecen-api.onrender.com';
+let state=JSON.parse(localStorage.getItem('sravnenie_state_v3'))||{
+  theme:'dark',history:[],basket:[],basketMode:'single',fridge:[],savingsLog:[],
+  goal:{name:'',amount:0},pin:'',bio:false,apiBase:DEFAULT_API
+};
+if(!Array.isArray(state.history))state.history=[];
+if(!Array.isArray(state.basket))state.basket=[];
+if(!Array.isArray(state.fridge))state.fridge=[];
+if(!Array.isArray(state.savingsLog))state.savingsLog=[];
+if(!state.goal)state.goal={name:'',amount:0};
+if(!state.basketMode)state.basketMode='single';
+if(!state.apiBase)state.apiBase=DEFAULT_API;
+
 function saveState(){localStorage.setItem('sravnenie_state_v3',JSON.stringify(state))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-function applyTheme(){if(state.theme==='light'){document.body.classList.add('light-theme');document.getElementById('themeBtn').textContent='🌙'}else{document.body.classList.remove('light-theme');document.getElementById('themeBtn').textContent='☀️'}}
+function applyTheme(){
+  document.body.classList.toggle('light-theme',state.theme==='light');
+  document.getElementById('themeBtn').textContent=state.theme==='light'?'🌙':'☀️';
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=state.theme==='light'?'#f8f5fc':'#0e0d11';
+}
 function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';saveState();applyTheme()}
 
 function switchTab(tabName,index,btnEl){
-  document.body.setAttribute('data-tab',tabName);
   document.querySelectorAll('.tab-view').forEach(v=>v.classList.remove('active'));
   document.getElementById('tab-'+tabName).classList.add('active');
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -305,15 +368,9 @@ function switchTab(tabName,index,btnEl){
   document.getElementById('tabPill').style.transform=`translate3d(${index*100}%,0,0)`;
 }
 
-function runMultiSearch(customQuery){
-  const input=document.getElementById('searchInput');
-  const query=(customQuery||input.value).trim();
-  if(!query)return;
-  if(customQuery)input.value=customQuery;
-  state.history=[query,...state.history.filter(q=>q.toLowerCase()!==query.toLowerCase())].slice(0,30);
-  saveState();renderHistory();
+function buildStores(query){
   const enc=encodeURIComponent(query);
-  const stores=[
+  return [
     {name:'Wildberries',url:`https://www.wildberries.ru/catalog/0/search.aspx?search=${enc}&sort=priceup`},
     {name:'Ozon',url:`https://www.ozon.ru/search/?text=${enc}&sorting=price`},
     {name:'Яндекс Маркет',url:`https://market.yandex.ru/search?text=${enc}&how=aprice`},
@@ -322,36 +379,173 @@ function runMultiSearch(customQuery){
     {name:'Авито',url:`https://www.avito.ru/all?q=${enc}&s=1`},
     {name:'Купер (Доставка)',url:`https://kuper.ru/multisearch?q=${enc}&sort=price_asc`,full:true}
   ];
-  window.__stores=stores;
+}
+
+function runMultiSearch(customQuery){
+  const input=document.getElementById('searchInput');
+  const query=(customQuery||input.value).trim();
+  if(!query)return;
+  input.value=query;
+  state.history=[query,...state.history.filter(q=>q.toLowerCase()!==query.toLowerCase())].slice(0,30);
+  saveState();renderHistory();
+  const stores=buildStores(query);
+  window._stores=stores;
   const out=document.getElementById('storesOutput');
   out.style.display='grid';
-  out.innerHTML=stores.map((s,i)=>`<button class="store-link spring-btn ${s.full?'full-width':''}" onclick="openStore(${i})"><span class="name">${escapeHtml(s.name)}</span><span class="arrow">↗</span></button>`).join('');
+  out.innerHTML=stores.map((s,i)=>`<button class="store-link spring-btn ${s.full?'full-width':''}" onclick="openStore(${i})"><span>${escapeHtml(s.name)}</span><span>↗</span></button>`).join('');
 }
-function openStore(i){const s=window.__stores[i];if(s)window.open(s.url,'_blank','noopener')}
+function openStore(i){const s=window._stores&&window._stores[i];if(s)window.open(s.url,'_blank','noopener')}
 
 function startVoiceSearch(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Голосовой ввод не поддерживается в этом браузере.');return}
   const rec=new SR();rec.lang='ru-RU';
   const btn=document.getElementById('voiceBtn');btn.textContent='🔴';
-  rec.onresult=e=>{const text=e.results[0][0].transcript;document.getElementById('searchInput').value=text;runMultiSearch(text)};
+  rec.onresult=e=>{
+    const res=e.results&&e.results[0]&&e.results[0][0];
+    if(res&&res.transcript){
+      document.getElementById('searchInput').value=res.transcript;
+      runMultiSearch();
+    }
+  };
   rec.onend=()=>{btn.textContent='🎤'};
   rec.start();
 }
 
-function addBasketItem(){
-  const inp=document.getElementById('basketInput');
-  const text=inp.value.trim();if(!text)return;
-  state.basket.unshift({id:Date.now(),text,done:false});
-  inp.value='';saveState();renderBasket();
+function normalizeBasketQuery(rawName,rawWeight){
+  const name=rawName.trim();
+  const weight=(rawWeight||'').trim();
+  const unitRe=/(\d+(?:[.,]\d+)?\s*(?:кг|г|гр|мл|л|шт)\b)/i;
+  const match=name.match(unitRe);
+  if(weight&&!match)return{text:`${name} ${weight}`,weight};
+  return{text:name,weight:match?match[1]:weight};
 }
-function toggleBasketDone(id){const it=state.basket.find(i=>i.id===id);if(it)it.done=!it.done;saveState();renderBasket()}
+
+function addBasketItem(){
+  const nameEl=document.getElementById('basketInput');
+  const weightEl=document.getElementById('basketWeight');
+  if(!nameEl.value.trim())return;
+  const parsed=normalizeBasketQuery(nameEl.value,weightEl.value);
+  const item={id:Date.now(),text:parsed.text,weight:parsed.weight,done:false,offers:{},urls:{},loading:true};
+  state.basket.unshift(item);
+  nameEl.value='';weightEl.value='';
+  saveState();renderBasket();
+  fetchBasketItemPrices(item.id);
+}
+
+async function fetchBasketItemPrices(id){
+  const item=state.basket.find(i=>i.id===id);
+  if(!item)return;
+  item.loading=true;renderBasket();
+  const base=(state.apiBase||DEFAULT_API).replace(/\/+$/,'');
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),12000);
+    const res=await fetch(`${base}/api/search?q=${encodeURIComponent(item.text)}`,{signal:ctrl.signal});
+    clearTimeout(timer);
+    if(res.ok){
+      const data=await res.json();
+      const offers={};const urls={};
+      if(data&&typeof data.offers==='object'&&data.offers){
+        Object.entries(data.offers).forEach(([store,val])=>{
+          const price=typeof val==='number'?val:Number(val&&val.price);
+          if(price>0){offers[store]=Math.round(price);if(val&&val.url)urls[store]=val.url}
+        });
+      }
+      if(Array.isArray(data&&data.items)){
+        data.items.forEach(entry=>{
+          const store=entry.store||entry.marketplace||'Wildberries';
+          const price=Number(entry.price);
+          if(price>0&&(!offers[store]||price<offers[store])){
+            offers[store]=Math.round(price);
+            if(entry.url)urls[store]=entry.url;
+          }
+        });
+      }
+      if(Object.keys(offers).length){item.offers=offers;item.urls=urls}
+    }
+  }catch(e){}
+  item.loading=false;
+  saveState();renderBasket();
+}
+
+function refreshAllBasketPrices(){
+  state.basket.filter(i=>!i.done).forEach(i=>fetchBasketItemPrices(i.id));
+}
+function setBasketMode(mode){state.basketMode=mode;saveState();renderBasket()}
+function toggleBasketDone(id){const it=state.basket.find(i=>i.id===id);if(it){it.done=!it.done;saveState();renderBasket()}}
 function deleteBasketItem(id){state.basket=state.basket.filter(i=>i.id!==id);saveState();renderBasket()}
 function searchBasketItem(id){const it=state.basket.find(i=>i.id===id);if(it)runMultiSearch(it.text)}
+
+function getBestOffer(item){
+  const entries=Object.entries(item.offers||{}).filter(([,p])=>p>0);
+  if(!entries.length)return null;
+  entries.sort((a,b)=>a[1]-b[1]);
+  return{store:entries[0][0],price:entries[0][1]};
+}
+
 function renderBasket(){
   const el=document.getElementById('basketList');
-  if(!state.basket.length){el.innerHTML=`<div style="font-size:13px;color:var(--text-muted);">Корзина пуста. Добавьте товары, которые планируете купить.</div>`;return}
-  el.innerHTML=state.basket.map(item=>`<div class="list-item ${item.done?'done':''}"><div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;" onclick="toggleBasketDone(${item.id})"><span style="font-size:18px;cursor:pointer;">${item.done?'✅':'⬜'}</span><span class="item-text" style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.text)}</span></div><button class="mini-btn spring-btn" onclick="searchBasketItem(${item.id})">Найти</button><button class="del-btn spring-btn" onclick="deleteBasketItem(${item.id})">✕</button></div>`).join('');
+  const wrap=document.getElementById('basketModeWrap');
+  if(!state.basket.length){
+    el.innerHTML='<div class="empty-note">Пока пусто</div>';
+    wrap.style.display='none';
+    return;
+  }
+  el.innerHTML=state.basket.map(item=>{
+    const best=getBestOffer(item);
+    let meta='Цена не загружена';
+    if(item.loading)meta='Ищем цену…';
+    else if(best)meta=`От ${best.price.toLocaleString('ru-RU')} ₽ · ${escapeHtml(best.store)}`;
+    return `<div class="list-item ${item.done?'done':''}">
+      <div style="flex:1;min-width:0;cursor:pointer" onclick="toggleBasketDone(${item.id})">
+        <div class="item-text" style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${item.done?'✅':'⬜'} ${escapeHtml(item.text)}</div>
+        <div class="item-meta">${meta}</div>
+      </div>
+      <button class="mini-btn spring-btn" onclick="searchBasketItem(${item.id})">Найти</button>
+      <button class="del-btn spring-btn" onclick="deleteBasketItem(${item.id})">✕</button>
+    </div>`;
+  }).join('');
+
+  const active=state.basket.filter(i=>!i.done);
+  if(!active.length){wrap.style.display='none';return}
+  wrap.style.display='block';
+  document.getElementById('modeSingleBtn').classList.toggle('active',state.basketMode==='single');
+  document.getElementById('modeSplitBtn').classList.toggle('active',state.basketMode==='split');
+
+  const storeTotals={};
+  active.forEach(item=>{
+    Object.entries(item.offers||{}).forEach(([store,price])=>{
+      if(!storeTotals[store])storeTotals[store]={sum:0,count:0};
+      storeTotals[store].sum+=price;
+      storeTotals[store].count+=1;
+    });
+  });
+  const rankedSingle=Object.entries(storeTotals).sort((a,b)=>(b[1].count-a[1].count)||(a[1].sum-b[1].sum));
+  const summaryEl=document.getElementById('basketSummary');
+
+  if(!rankedSingle.length){
+    summaryEl.innerHTML='<div class="empty-note">Цены с сервера появятся здесь после ответа API.</div>';
+    return;
+  }
+  if(state.basketMode==='single'){
+    summaryEl.innerHTML=rankedSingle.map(([store,info],idx)=>`
+      <div class="summary-row">
+        <span>${idx===0?'🏆 ':''}<b>${escapeHtml(store)}</b> <small style="color:var(--muted)">(${info.count}/${active.length})</small></span>
+        <b>${info.sum.toLocaleString('ru-RU')} ₽</b>
+      </div>`).join('');
+  }else{
+    let splitSum=0;
+    const rows=active.map(item=>{
+      const best=getBestOffer(item);
+      if(!best)return `<div class="summary-row"><span>${escapeHtml(item.text)}</span><span style="color:var(--muted)">нет цены</span></div>`;
+      splitSum+=best.price;
+      return `<div class="summary-row"><span>${escapeHtml(item.text)} · <small style="color:var(--primary)">${escapeHtml(best.store)}</small></span><b>${best.price.toLocaleString('ru-RU')} ₽</b></div>`;
+    }).join('');
+    const bestFull=rankedSingle.find(([,info])=>info.count===active.length);
+    const diff=bestFull&&bestFull[1].sum>splitSum?` · экономия ${(bestFull[1].sum-splitSum).toLocaleString('ru-RU')} ₽`:'';
+    summaryEl.innerHTML=`${rows}<div class="summary-row"><b>Итого (макс. выгода)</b><b>${splitSum.toLocaleString('ru-RU')} ₽${diff}</b></div>`;
+  }
 }
 
 function deleteHistoryItem(idx){state.history.splice(idx,1);saveState();renderHistory()}
@@ -359,16 +553,19 @@ function clearSearchHistory(){state.history=[];saveState();renderHistory()}
 function searchHistoryItem(idx){const q=state.history[idx];if(q)runMultiSearch(q)}
 function renderHistory(){
   const el=document.getElementById('historyList');
-  if(!state.history.length){el.innerHTML=`<div style="font-size:13px;color:var(--text-muted);">История запросов пока пуста.</div>`;return}
-  el.innerHTML=state.history.map((q,idx)=>`<div class="list-item"><span style="font-size:14px;flex:1;cursor:pointer;" onclick="searchHistoryItem(${idx})">🔍 ${escapeHtml(q)}</span><button class="del-btn spring-btn" onclick="deleteHistoryItem(${idx})">✕</button></div>`).join('');
+  if(!state.history.length){el.innerHTML='<div class="empty-note">Пусто</div>';return}
+  el.innerHTML=state.history.map((q,idx)=>`<div class="list-item">
+    <span style="font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer" onclick="searchHistoryItem(${idx})">${escapeHtml(q)}</span>
+    <button class="del-btn spring-btn" onclick="deleteHistoryItem(${idx})">✕</button>
+  </div>`).join('');
 }
 
 function switchCalcMode(mode,btn){
-  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('#tab-calc .seg-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
   document.querySelectorAll('.calc-pane').forEach(p=>p.classList.remove('active'));
   document.getElementById('calc-'+mode).classList.add('active');
 }
-
 function calcUnit(){
   const p1=parseFloat(document.getElementById('uPrice1').value);
   const w1=parseFloat(document.getElementById('uWeight1').value);
@@ -377,14 +574,12 @@ function calcUnit(){
   const box=document.getElementById('unitResult');
   if(p1>0&&w1>0&&p2>0&&w2>0){
     const u1=(p1/w1)*1000,u2=(p2/w2)*1000;
-    const diff=Math.abs(u1-u2);
-    const winner=u1<u2?'Упаковка 1':(u2<u1?'Упаковка 2':'Обе одинаковы');
-    const saveRub=Math.round(diff*(Math.max(w1,w2)/1000));
+    const winner=u1<u2?'Упаковка 1':u2<u1?'Упаковка 2':'Обе одинаковы';
+    const saveRub=Math.round(Math.abs(u1-u2)*(Math.max(w1,w2)/1000));
     box.style.display='block';
-    box.innerHTML=`<div>Упаковка 1: <b>${u1.toFixed(1)} ₽</b> за 1000 ед. (1 кг / 1 л)</div><div>Упаковка 2: <b>${u2.toFixed(1)} ₽</b> за 1000 ед. (1 кг / 1 л)</div><div style="margin-top:6px;font-weight:700;">✅ Выгоднее: ${winner} (экономия ~${saveRub} ₽ на объёме)</div>${saveRub>0?`<button class="btn-primary spring-btn" style="margin-top:8px;padding:10px;" onclick="addSavingsEntry('Честная цена (${winner})',${saveRub})">+ Добавить ${saveRub} ₽ в выгоду</button>`:''}`;
-  }else{box.style.display='none'}
+    box.innerHTML=`<div>Упаковка 1: <b>${u1.toFixed(1)} ₽</b> за 1 кг/л</div><div>Упаковка 2: <b>${u2.toFixed(1)} ₽</b> за 1 кг/л</div><div style="margin-top:6px;font-weight:700">Выгоднее: ${winner} (экономия ~${saveRub} ₽)</div><button class="btn-primary spring-btn" style="margin-top:8px;padding:10px" onclick="addSavingsEntry('Честная цена (${winner})',${saveRub})">+ В выгоду</button>`;
+  }else box.style.display='none';
 }
-
 function calcPromo(){
   const price=parseFloat(document.getElementById('pPrice').value);
   const type=document.getElementById('pType').value;
@@ -395,22 +590,20 @@ function calcPromo(){
   else if(type==='1plus1'){realUnit=price/2;totalSaved=price;label='Акция 1+1'}
   else if(type==='second50'){realUnit=(price*1.5)/2;totalSaved=price*0.5;label='Второй за 50%'}
   else if(type==='3plus1'){realUnit=(price*3)/4;totalSaved=price;label='Акция 3+1'}
+  const pct=Math.round((1-realUnit/price)*100);
   const saveRound=Math.round(totalSaved);
   box.style.display='block';
-  box.innerHTML=`<div>Реальная цена за 1 шт: <b>${realUnit.toFixed(1)} ₽</b> вместо ${price} ₽</div><div>Чистая скидка: <b>${Math.round((1-realUnit/price)*100)}%</b> (экономия ${saveRound} ₽)</div><button class="btn-primary spring-btn" style="margin-top:8px;padding:10px;" onclick="addSavingsEntry('${label}',${saveRound})">+ Добавить ${saveRound} ₽ в выгоду</button>`;
+  box.innerHTML=`<div>Реальная цена за 1 шт: <b>${realUnit.toFixed(1)} ₽</b></div><div>Скидка: <b>-${pct}%</b> (экономия ${saveRound} ₽)</div><button class="btn-primary spring-btn" style="margin-top:8px;padding:10px" onclick="addSavingsEntry('${label}',${saveRound})">+ В выгоду</button>`;
 }
-
 function calcHours(){
   const salary=parseFloat(document.getElementById('hSalary').value);
-  const item=parseFloat(document.getElementById('hItemPrice').value);
+  const itemPrice=parseFloat(document.getElementById('hItemPrice').value);
   const box=document.getElementById('hoursResult');
-  if(!(salary>0&&item>0)){box.style.display='none';return}
-  const hourRate=salary/168;
-  const hours=item/hourRate,days=hours/8;
+  if(!(salary>0&&itemPrice>0)){box.style.display='none';return}
+  const hourRate=salary/168,hours=itemPrice/hourRate,days=hours/8;
   box.style.display='block';
-  box.innerHTML=`<div>Ваша ставка: <b>${Math.round(hourRate)} ₽/час</b></div><div style="margin-top:4px;font-size:15px;">⏳ Эта покупка стоит <b>${hours.toFixed(1)} ч.</b> (${days.toFixed(1)} раб. дн.) вашей жизни.</div>`;
+  box.innerHTML=`<div>Ставка: <b>${Math.round(hourRate)} ₽/час</b></div><div style="margin-top:4px;font-size:15px"><b>${hours.toFixed(1)} ч</b> (${days.toFixed(1)} раб. дн.)</div>`;
 }
-
 function calcSubs(){
   const amount=parseFloat(document.getElementById('sAmount').value);
   const period=document.getElementById('sPeriod').value;
@@ -419,25 +612,23 @@ function calcSubs(){
   let yearly=amount*12;
   if(period==='day')yearly=amount*365;
   if(period==='week')yearly=amount*52;
-  const three=yearly*3;
   box.style.display='block';
-  box.innerHTML=`<div>За 1 год уйдёт: <b>${Math.round(yearly).toLocaleString('ru-RU')} ₽</b></div><div>За 3 года уйдёт: <b>${Math.round(three).toLocaleString('ru-RU')} ₽</b></div>`;
+  box.innerHTML=`<div>За 1 год: <b>${Math.round(yearly).toLocaleString('ru-RU')} ₽</b></div><div>За 3 года: <b>${Math.round(yearly*3).toLocaleString('ru-RU')} ₽</b></div>`;
 }
 
 function addSavingsEntry(title,amount){
-  if(!amount||amount<=0)return;
   state.savingsLog.unshift({id:Date.now(),title,amount:Math.round(amount),date:new Date().toLocaleDateString('ru-RU')});
   saveState();renderSavings();
 }
 function deleteSavingsEntry(id){state.savingsLog=state.savingsLog.filter(i=>i.id!==id);saveState();renderSavings()}
 function resetAllSavings(){
   if(!state.savingsLog.length)return;
-  if(confirm('Точно обнулить счётчик выгоды и очистить журнал?')){state.savingsLog=[];saveState();renderSavings()}
+  if(confirm('Обнулить счётчик выгоды и журнал?')){state.savingsLog=[];saveState();renderSavings()}
 }
 function setSavingsGoal(){
-  const name=prompt('На что копим сэкономленные деньги?',state.goal.name||'Новые наушники');
+  const name=prompt('Название цели',state.goal.name||'Новые наушники');
   if(name===null)return;
-  const amount=parseFloat(prompt('Какая сумма нужна (₽)?',state.goal.amount||'5000'));
+  const amount=parseFloat(prompt('Сумма цели (₽)',state.goal.amount||'5000'));
   if(amount>0){state.goal={name:name.trim(),amount};saveState();renderSavings()}
 }
 function renderSavings(){
@@ -448,10 +639,16 @@ function renderSavings(){
     const pct=Math.min(100,Math.round((total/state.goal.amount)*100));
     goalLabel.textContent=`Цель: ${state.goal.name} (${state.goal.amount.toLocaleString('ru-RU')} ₽)`;
     goalPercent.textContent=`${pct}%`;goalBar.style.width=`${pct}%`;
-  }else{goalLabel.textContent='Цель-копилка: не задана';goalPercent.textContent='0%';goalBar.style.width='0%'}
+  }else{
+    goalLabel.textContent='Цель-копилка: не задана';goalPercent.textContent='0%';goalBar.style.width='0%';
+  }
   const logEl=document.getElementById('savingsLogList');
-  if(!state.savingsLog.length){logEl.innerHTML=`<div style="font-size:13px;color:var(--text-muted);">Пока нет записей. Добавляйте экономию из калькулятора или «Холодильника».</div>`;return}
-  logEl.innerHTML=state.savingsLog.map(item=>`<div class="list-item"><div style="flex:1;min-width:0;"><div style="font-size:14px;font-weight:600;">${escapeHtml(item.title)}</div><div style="font-size:12px;color:var(--text-muted);">${item.date}</div></div><div style="font-weight:700;color:var(--success);">+${item.amount.toLocaleString('ru-RU')} ₽</div><button class="del-btn spring-btn" onclick="deleteSavingsEntry(${item.id})" title="Удалить запись">✕</button></div>`).join('');
+  if(!state.savingsLog.length){logEl.innerHTML='<div class="empty-note">Пока нет записей</div>';return}
+  logEl.innerHTML=state.savingsLog.map(item=>`<div class="list-item">
+    <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${escapeHtml(item.title)}</div><div style="font-size:12px;color:var(--muted)">${item.date}</div></div>
+    <div style="font-weight:700;color:var(--success)">+${item.amount.toLocaleString('ru-RU')} ₽</div>
+    <button class="del-btn spring-btn" onclick="deleteSavingsEntry(${item.id})">✕</button>
+  </div>`).join('');
 }
 
 function addFridgeItem(){
@@ -469,27 +666,42 @@ function cancelFridgePurchase(id){
 function removeFridgeItem(id){state.fridge=state.fridge.filter(i=>i.id!==id);saveState();renderFridge()}
 function renderFridge(){
   const el=document.getElementById('fridgeList');
-  if(!state.fridge.length){el.innerHTML=`<div style="font-size:13px;color:var(--text-muted);">В холодильнике пусто.</div>`;return}
+  if(!state.fridge.length){el.innerHTML='<div class="empty-note">Пусто</div>';return}
   el.innerHTML=state.fridge.map(item=>{
     const hrs=Math.ceil(Math.max(0,item.until-Date.now())/3600000);
-    return `<div class="list-item" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;align-items:center;"><b>${escapeHtml(item.name)} — ${item.price.toLocaleString('ru-RU')} ₽</b><span style="font-size:12px;color:var(--text-muted);">⏳ ~${hrs} ч.</span></div><div style="display:flex;gap:8px;margin-top:6px;"><button class="btn-primary spring-btn" style="padding:9px;font-size:13px;" onclick="cancelFridgePurchase(${item.id})">Передумал (+${item.price} ₽ в выгоду)</button><button class="del-btn spring-btn" style="width:36px;height:36px;" onclick="removeFridgeItem(${item.id})">✕</button></div></div>`;
+    return `<div class="list-item" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>${escapeHtml(item.name)} — ${item.price.toLocaleString('ru-RU')} ₽</b><span style="font-size:12px;color:var(--muted)">⏳ ~${hrs} ч</span></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-primary spring-btn" style="padding:9px;font-size:13px" onclick="cancelFridgePurchase(${item.id})">Передумал (+${item.price} ₽)</button>
+        <button class="del-btn spring-btn" style="width:36px;height:36px" onclick="removeFridgeItem(${item.id})">✕</button>
+      </div>
+    </div>`;
   }).join('');
 }
 
 function openHelpModal(){document.getElementById('helpModal').classList.add('open')}
-function openSecurityModal(){document.getElementById('bioToggle').checked=!!state.bio;document.getElementById('securityModal').classList.add('open')}
+function openSecurityModal(){
+  document.getElementById('bioToggle').checked=!!state.bio;
+  document.getElementById('apiBaseInput').value=state.apiBase||DEFAULT_API;
+  document.getElementById('securityModal').classList.add('open');
+}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
+function saveApiBase(){
+  const val=document.getElementById('apiBaseInput').value.trim();
+  if(!val)return;
+  state.apiBase=val.replace(/\/+$/,'');
+  saveState();alert('Адрес сервера сохранён');
+}
 
 let enteredPin='';
 function saveCustomPin(){
   const val=document.getElementById('newPinInput').value.replace(/\D/g,'');
-  if(!val){alert('Введите хотя бы 1 цифру для пароля.');return}
+  if(!val){alert('Введите хотя бы 1 цифру');return}
   state.pin=val;saveState();document.getElementById('newPinInput').value='';
-  alert(`Пароль сохранён (длина: ${val.length} цифр).`);closeModal('securityModal');
+  alert(`Пароль сохранён (${val.length} цифр)`);closeModal('securityModal');
 }
-function removeCustomPin(){state.pin='';state.bio=false;saveState();alert('Защита паролем отключена.');closeModal('securityModal')}
+function removeCustomPin(){state.pin='';state.bio=false;saveState();alert('Пароль отключён');closeModal('securityModal')}
 function toggleBioSetting(){state.bio=document.getElementById('bioToggle').checked;saveState()}
-
 function initLockScreen(){
   if(!state.pin)return;
   enteredPin='';
@@ -499,14 +711,14 @@ function initLockScreen(){
 }
 function renderPinDots(status=''){
   const len=state.pin.length;
-  const container=document.getElementById('pinDotsContainer');
-  document.getElementById('lockSub').textContent=`Введено: ${enteredPin.length} из ${len}`;
+  const c=document.getElementById('pinDotsContainer');
+  document.getElementById('lockSub').textContent=`${enteredPin.length} из ${len}`;
   if(len<=14){
     let html='';
-    for(let i=0;i<len;i++){html+=`<div class="pin-dot ${i<enteredPin.length?'filled':''} ${status}"></div>`}
-    container.innerHTML=html;
+    for(let i=0;i<len;i++)html+=`<div class="pin-dot ${i<enteredPin.length?'filled':''} ${status}"></div>`;
+    c.innerHTML=html;
   }else{
-    container.innerHTML=`<div style="font-size:18px;font-weight:700;letter-spacing:2px;">${'•'.repeat(enteredPin.length)}</div>`;
+    c.innerHTML=`<div style="font-size:18px;font-weight:700">${'•'.repeat(enteredPin.length)}</div>`;
   }
 }
 function pressDigit(d){
@@ -520,22 +732,19 @@ function pressDigit(d){
 function backspaceDigit(){if(!enteredPin.length)return;enteredPin=enteredPin.slice(0,-1);renderPinDots()}
 function unlockSuccess(){
   renderPinDots('success');
-  const icon=document.getElementById('lockIcon');icon.textContent='🔓';icon.classList.add('unlocked');
-  setTimeout(()=>{
-    const ls=document.getElementById('lockScreen');ls.classList.add('unlocking');
-    setTimeout(()=>{ls.classList.remove('visible','unlocking');icon.textContent='🔒';icon.classList.remove('unlocked')},520);
-  },240);
+  document.getElementById('lockIcon').textContent='🔓';
+  setTimeout(()=>{document.getElementById('lockScreen').classList.remove('visible');document.getElementById('lockIcon').textContent='🔒'},260);
 }
 function unlockError(){
-  if(navigator.vibrate)navigator.vibrate([80,50,80]);
+  if(navigator.vibrate)navigator.vibrate([40,30,40]);
   renderPinDots('error');
-  const dots=document.getElementById('pinDotsContainer');dots.classList.add('shake');
-  setTimeout(()=>{dots.classList.remove('shake');enteredPin='';renderPinDots()},480);
+  const d=document.getElementById('pinDotsContainer');d.classList.add('shake');
+  setTimeout(()=>{d.classList.remove('shake');enteredPin='';renderPinDots()},460);
 }
 async function triggerBiometrics(){
   if(!window.PublicKeyCredential)return;
   try{
-    const challenge=new Uint8Array(32);window.crypto.getRandomValues(challenge);
+    const challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
     await navigator.credentials.get({publicKey:{challenge,timeout:60000,userVerification:'required',allowCredentials:[]}});
     unlockSuccess();
   }catch(e){}
